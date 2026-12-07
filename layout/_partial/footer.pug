@@ -1,9 +1,23 @@
 #footer= 'Copyright © ' + date(Date.now(), 'YYYY') + ' '
-  a(href=url_for('.'), rel='nofollow')= config.title + '.'
-  |  Powered by
-  a(rel='nofollow', target='_blank', href='https://hexo.io')  Hexo.
-  a(rel='nofollow', target='_blank', href='https://github.com/tufu9441/maupassant-hexo')  Theme
-  |  by
-  a(rel='nofollow', target='_blank', href='https://github.com/pagecho')  Cho.
+  a(href=url_for('.'), rel='nofollow')= config.title + ' | '
   if theme.icp
-    a(rel='nofollow', target='_blank', href='https://beian.miit.gov.cn/')=  theme.icp
+    a(rel='nofollow', target='_blank', href='https://beian.miit.gov.cn/')= theme.icp + ' | '
+  img(src=url_for('/images/net110.png'), rel='nofollow', style='height: 0.8rem')
+  a(href=url_for('http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37132202200004'), rel='nofollow')= ' 鲁公网安备 37132202200004号'
+  if theme.busuanzi && theme.busuanzi.enable
+    script(src= theme.busuanzi.js || 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js', async)
+  if theme.badges && theme.badges.length
+    div()
+      each v, i in theme.badges
+        - var type = ''
+        if v.type == 'pv' || v.type == 'uv'
+          - type = v.type
+        div(class="github-badge")
+          a(href=v.url, target='_blank', rel='nofollow', title=v.title)
+            span(class='badge-subject') !{v.lable ? v.lable : '&nbsp;'}
+            span(class='badge-value bg-'+ (v.color ? v.color : 'brightgreen'), id = type ? `busuanzi_value_site_${type}` : false)
+              if v.logo
+                != `<img src=${v.logo} />`
+              |!{v.message || v.logo ? v.message : '&nbsp;'}
+        |
+        |
